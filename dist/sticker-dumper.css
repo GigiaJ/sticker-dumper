@@ -1,0 +1,776 @@
+/* ==========================================================================
+   Sticker Dumper Plugin for Paradise
+   ========================================================================== */
+
+.sd-mgr-section {
+    margin-bottom: 18px;
+}
+
+.sd-mgr-toggle {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 10px 14px;
+    margin-bottom: 8px;
+    border-radius: 10px;
+    border: 1px solid rgba(6, 199, 85, 0.28);
+    background: linear-gradient(135deg, rgba(6, 199, 85, 0.12), rgba(6, 199, 85, 0.04));
+    color: var(--text-primary, #f2f3f5);
+    cursor: pointer;
+    transition: border-color 0.15s ease, background 0.15s ease;
+}
+
+.sd-mgr-toggle:hover {
+    border-color: rgba(6, 199, 85, 0.52);
+    background: linear-gradient(135deg, rgba(6, 199, 85, 0.18), rgba(6, 199, 85, 0.07));
+}
+
+.sd-mgr-toggle-left,
+.sd-mgr-toggle-right {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.sd-brand-dot {
+    width: 26px;
+    height: 26px;
+    border-radius: 7px;
+    background: #06c755;
+    color: #062111;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.sd-mgr-title {
+    font-size: 0.9rem;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+}
+
+.sd-mgr-subtitle {
+    font-size: 0.76rem;
+    color: var(--text-muted, #949ba4);
+}
+
+.sd-count-pill {
+    font-size: 0.72rem;
+    font-weight: 600;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: rgba(6, 199, 85, 0.2);
+    color: #5ef29a;
+}
+
+.sd-mgr-card {
+    padding: 14px;
+}
+
+.sd-importer-body {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+/* URL Input Row */
+.sd-url-row {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+}
+
+.sd-input {
+    flex: 1;
+    min-width: 0;
+    background: rgba(0, 0, 0, 0.28);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 8px;
+    padding: 8px 11px;
+    color: var(--text-primary, #f2f3f5);
+    font-size: 0.85rem;
+    outline: none;
+    transition: border-color 0.15s ease;
+}
+
+.sd-input:focus {
+    border-color: #06c755;
+}
+
+.sd-input.is-mono {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+.sd-primary-btn,
+.sd-secondary-btn,
+.sd-ghost-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 8px 14px;
+    border-radius: 8px;
+    font-size: 0.83rem;
+    font-weight: 600;
+    cursor: pointer;
+    border: 1px solid transparent;
+    white-space: nowrap;
+    transition: background-color 0.14s ease, border-color 0.14s ease, opacity 0.14s ease;
+}
+
+.sd-primary-btn {
+    background: #06c755;
+    color: #041d0e;
+}
+
+.sd-primary-btn:hover:not(:disabled) {
+    background: #17db67;
+}
+
+.sd-secondary-btn {
+    background: rgba(88, 101, 242, 0.18);
+    border-color: rgba(88, 101, 242, 0.45);
+    color: #dbe0ff;
+}
+
+.sd-secondary-btn:hover:not(:disabled) {
+    background: rgba(88, 101, 242, 0.3);
+    color: #ffffff;
+}
+
+.sd-ghost-btn {
+    background: rgba(255, 255, 255, 0.06);
+    border-color: rgba(255, 255, 255, 0.1);
+    color: var(--text-primary, #f2f3f5);
+}
+
+.sd-ghost-btn:hover:not(:disabled) {
+    background: rgba(255, 255, 255, 0.12);
+}
+
+.sd-ghost-btn.is-danger {
+    background: rgba(242, 63, 67, 0.14);
+    border-color: rgba(242, 63, 67, 0.36);
+    color: #fca5a5;
+}
+
+.sd-primary-btn:disabled,
+.sd-secondary-btn:disabled,
+.sd-ghost-btn:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+/* Feedback Banners */
+.sd-banner {
+    padding: 8px 12px;
+    border-radius: 8px;
+    font-size: 0.81rem;
+    line-height: 1.4;
+}
+
+.sd-banner.is-error {
+    background: rgba(242, 63, 67, 0.14);
+    border: 1px solid rgba(242, 63, 67, 0.32);
+    color: #fca5a5;
+}
+
+.sd-banner.is-success {
+    background: rgba(6, 199, 85, 0.14);
+    border: 1px solid rgba(6, 199, 85, 0.34);
+    color: #86efac;
+}
+
+/* Preview Editor Card */
+.sd-preview-card {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 13px;
+    border-radius: 10px;
+    background: rgba(0, 0, 0, 0.22);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.sd-preview-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.sd-preview-avatar {
+    width: 52px;
+    height: 52px;
+    border-radius: 10px;
+    object-fit: contain;
+    background: rgba(255, 255, 255, 0.05);
+    padding: 4px;
+    flex-shrink: 0;
+}
+
+.sd-preview-meta {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.sd-preview-title-row {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.sd-preview-title {
+    font-size: 0.94rem;
+    font-weight: 700;
+    color: var(--text-primary, #f2f3f5);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.sd-icon-link,
+.sd-close-mini {
+    appearance: none;
+    border: none;
+    background: transparent;
+    color: var(--text-muted, #949ba4);
+    padding: 4px;
+    border-radius: 6px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+}
+
+.sd-icon-link:hover,
+.sd-close-mini:hover {
+    color: #ffffff;
+    background: rgba(255, 255, 255, 0.08);
+}
+
+.sd-preview-sub {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.76rem;
+    color: var(--text-muted, #949ba4);
+}
+
+.sd-dot {
+    opacity: 0.45;
+}
+
+.sd-badge {
+    font-size: 0.69rem;
+    font-weight: 600;
+    padding: 1px 7px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.08);
+    color: var(--text-primary, #e2e8f0);
+}
+
+.sd-badge.is-anim,
+.sd-badge.is-line {
+    background: rgba(6, 199, 85, 0.18);
+    color: #5ef29a;
+}
+
+.sd-badge.is-kakao {
+    background: #fee500;
+    color: #3c1e1e;
+}
+
+.sd-badge.is-sound {
+    background: rgba(56, 189, 248, 0.16);
+    color: #7dd3fc;
+}
+
+/* Config Fields */
+.sd-config-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+}
+
+@media (max-width: 600px) {
+    .sd-config-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+.sd-field {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.sd-field-label {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 0.74rem;
+    font-weight: 600;
+    color: var(--text-muted, #949ba4);
+}
+
+.sd-field-sample {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 0.71rem;
+    color: #5ef29a;
+    opacity: 0.9;
+}
+
+.sd-options-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    align-items: center;
+}
+
+.sd-option-group {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.sd-seg {
+    display: inline-flex;
+    background: rgba(0, 0, 0, 0.3);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 8px;
+    padding: 2px;
+}
+
+.sd-seg-btn {
+    appearance: none;
+    border: none;
+    background: transparent;
+    color: var(--text-muted, #949ba4);
+    font-size: 0.76rem;
+    font-weight: 600;
+    padding: 4px 9px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background-color 0.12s ease, color 0.12s ease;
+}
+
+.sd-seg.is-compact .sd-seg-btn {
+    font-size: 0.7rem;
+    padding: 3px 6px;
+}
+
+.sd-seg-btn:hover:not(:disabled) {
+    color: #ffffff;
+}
+
+.sd-seg-btn.is-active {
+    background: #06c755;
+    color: #041d0e;
+}
+
+/* Preview Sticker Grid */
+.sd-grid-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 0.76rem;
+    color: var(--text-muted, #949ba4);
+}
+
+.sd-grid-toolbar-btns {
+    display: inline-flex;
+    gap: 8px;
+}
+
+.sd-text-btn {
+    appearance: none;
+    border: none;
+    background: transparent;
+    color: #5ef29a;
+    font-size: 0.76rem;
+    font-weight: 600;
+    cursor: pointer;
+    padding: 2px 4px;
+}
+
+.sd-text-btn:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+}
+
+.sd-preview-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(70px, 1fr));
+    gap: 7px;
+    max-height: 240px;
+    overflow-y: auto;
+    padding: 4px 2px;
+}
+
+.sd-sticker-tile {
+    position: relative;
+    aspect-ratio: 1;
+    border-radius: 9px;
+    padding: 6px;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1.5px solid rgba(255, 255, 255, 0.07);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    opacity: 0.45;
+    transition: opacity 0.12s ease, border-color 0.12s ease, transform 0.1s ease;
+}
+
+.sd-sticker-tile:hover:not(:disabled) {
+    opacity: 0.9;
+    transform: translateY(-1px);
+}
+
+.sd-sticker-tile.is-selected {
+    opacity: 1;
+    border-color: rgba(6, 199, 85, 0.7);
+    background: rgba(6, 199, 85, 0.08);
+}
+
+.sd-sticker-img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    pointer-events: none;
+}
+
+.sd-tile-check {
+    position: absolute;
+    top: 4px;
+    right: 4px;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: rgba(0, 0, 0, 0.55);
+    border: 1px solid rgba(255, 255, 255, 0.24);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: #041d0e;
+}
+
+.sd-sticker-tile.is-selected .sd-tile-check {
+    background: #06c755;
+    border-color: #06c755;
+}
+
+/* Upload Progress */
+.sd-upload-progress {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    padding: 10px 12px;
+    border-radius: 8px;
+    background: rgba(88, 101, 242, 0.1);
+    border: 1px solid rgba(88, 101, 242, 0.28);
+}
+
+.sd-progress-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 0.78rem;
+    color: var(--text-primary, #f2f3f5);
+}
+
+.sd-progress-track {
+    width: 100%;
+    height: 6px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.1);
+    overflow: hidden;
+}
+
+.sd-progress-fill {
+    height: 100%;
+    border-radius: 999px;
+    background: #06c755;
+    transition: width 0.2s ease;
+}
+
+.sd-preview-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+}
+
+.sd-action-hint {
+    font-size: 0.74rem;
+    color: var(--text-muted, #949ba4);
+    line-height: 1.4;
+}
+
+/* Saved Packs List */
+.sd-saved-section {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding-top: 6px;
+    border-top: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+.sd-saved-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.sd-saved-label {
+    font-size: 0.76rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--text-muted, #949ba4);
+}
+
+.sd-send-mode-inline {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 0.74rem;
+    color: var(--text-muted, #949ba4);
+}
+
+.sd-mini-pill {
+    appearance: none;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    background: rgba(255, 255, 255, 0.05);
+    color: var(--text-muted, #b5bac1);
+    font-size: 0.69rem;
+    font-weight: 600;
+    padding: 3px 7px;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.sd-mini-pill.is-active {
+    background: rgba(6, 199, 85, 0.2);
+    border-color: rgba(6, 199, 85, 0.55);
+    color: #5ef29a;
+}
+
+.sd-saved-list {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.sd-saved-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 10px;
+    border-radius: 9px;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.sd-saved-avatar {
+    width: 34px;
+    height: 34px;
+    border-radius: 7px;
+    object-fit: contain;
+    background: rgba(0, 0, 0, 0.22);
+    padding: 2px;
+    flex-shrink: 0;
+}
+
+.sd-saved-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.sd-saved-name {
+    font-size: 0.84rem;
+    font-weight: 600;
+    color: var(--text-primary, #f2f3f5);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.sd-saved-meta {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 0.72rem;
+    color: var(--text-muted, #949ba4);
+}
+
+.sd-saved-controls {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+}
+
+.sd-icon-btn {
+    appearance: none;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    background: rgba(255, 255, 255, 0.04);
+    color: var(--text-muted, #b5bac1);
+    width: 28px;
+    height: 28px;
+    border-radius: 7px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+}
+
+.sd-icon-btn:hover:not(:disabled) {
+    background: rgba(255, 255, 255, 0.12);
+    color: #ffffff;
+}
+
+.sd-icon-btn.is-danger:hover:not(:disabled) {
+    background: rgba(242, 63, 67, 0.2);
+    border-color: rgba(242, 63, 67, 0.45);
+    color: #fca5a5;
+}
+
+/* Floating Modal (:global/overlays) */
+.sd-modal-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 10050;
+    background: rgba(0, 0, 0, 0.62);
+    backdrop-filter: blur(4px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+}
+
+.sd-modal {
+    width: min(620px, 100%);
+    max-height: min(84vh, 760px);
+    background: var(--surface-panel, #2b2d31);
+    border: 1px solid var(--border-subtle, rgba(255, 255, 255, 0.1));
+    border-radius: 14px;
+    box-shadow: 0 20px 56px rgba(0, 0, 0, 0.6);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    color: var(--text-primary, #f2f3f5);
+}
+
+.sd-modal-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 13px 16px;
+    background: var(--bg-frame, #1e1f22);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+.sd-modal-title-wrap {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.sd-modal-title {
+    font-size: 0.95rem;
+    font-weight: 700;
+}
+
+.sd-modal-scroll {
+    padding: 16px;
+    overflow-y: auto;
+    flex: 1;
+    min-height: 0;
+}
+
+/* Timeline Sticker & Chat Import Pill */
+.sd-timeline-sticker {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 4px 0;
+}
+
+.sd-timeline-img {
+    max-width: 160px;
+    max-height: 160px;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    display: block;
+}
+
+.sd-store-link-msg {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    align-items: flex-start;
+}
+
+.sd-chat-import-bar {
+    display: inline-flex;
+}
+
+.sd-chat-import-btn {
+    appearance: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 5px 10px;
+    border-radius: 8px;
+    border: 1px solid rgba(6, 199, 85, 0.42);
+    background: rgba(6, 199, 85, 0.12);
+    color: #86efac;
+    font-size: 0.78rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.14s ease, border-color 0.14s ease;
+}
+
+.sd-chat-import-btn:hover {
+    background: rgba(6, 199, 85, 0.24);
+    border-color: rgba(6, 199, 85, 0.7);
+    color: #ffffff;
+}
+
+.sd-chat-import-dot {
+    background: #06c755;
+    color: #041d0e;
+    font-size: 0.65rem;
+    font-weight: 800;
+    padding: 1px 5px;
+    border-radius: 4px;
+    letter-spacing: 0.03em;
+}
+
+.sd-chat-import-btn.is-kakao {
+    border-color: rgba(254, 229, 0, 0.52);
+    background: rgba(254, 229, 0, 0.12);
+    color: #fef08a;
+}
+
+.sd-chat-import-btn.is-kakao:hover {
+    background: rgba(254, 229, 0, 0.24);
+    border-color: rgba(254, 229, 0, 0.8);
+    color: #ffffff;
+}
+
+.sd-chat-import-dot.is-kakao {
+    background: #fee500;
+    color: #3c1e1e;
+}
